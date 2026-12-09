@@ -1,4 +1,2 @@
 #!/bin/bash
-kubectl -n strategy-lab get deploy web \
-  -o jsonpath='{.spec.template.spec.containers[0].image} {.status.availableReplicas}' \
-  | grep -qx 'nginx:1.24 4'
+[ "$(kubectl get deploy web -o jsonpath='{.spec.template.spec.containers[0].image} {.status.availableReplicas} {.metadata.annotations.kubernetes\.io/change-cause}')" = "nginx:1.26 3 v2: nginx 1.26" 

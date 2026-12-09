@@ -1,4 +1,3 @@
 #!/bin/bash
-kubectl -n strategy-lab get deploy web \
-  -o jsonpath='{.spec.strategy.type} {.spec.template.spec.containers[0].image} {.status.availableReplicas}' \
-  | grep -qx 'Recreate nginx:1.25 4'
+[ "$(kubectl get pod probe -o jsonpath='{.status.phase}' 2>/dev/null)" = "Running" ] \
+  && kubectl logs probe 2>/dev/null | grep -q ' 200$'

@@ -1,4 +1,4 @@
 #!/bin/bash
-kubectl -n strategy-lab get deploy web \
-  -o jsonpath='{.spec.strategy.type} {.spec.replicas} {.spec.template.spec.containers[0].image} {.status.availableReplicas}' \
-  | grep -qx 'Recreate 4 nginx:1.24 4'
+[ "$(kubectl get deploy web -o jsonpath='{.spec.strategy.type} {.status.availableReplicas} {.spec.template.spec.containers[0].image}')" = "Recreate 3 nginx:1.25" ] \
+  && kubectl get svc web >/dev/null 2>&1 \
+  && [ "$(kubectl get deploy web -o jsonpath='{.metadata.annotations.kubernetes\.io/change-cause}')" = "v1: nginx 1.25" ]

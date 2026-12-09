@@ -1,18 +1,18 @@
-# Step 2: Update and watch the downtime
+# Step 2: Start a traffic probe
 
-**Task:** update the image to `nginx:1.25` and watch the pods while it rolls out:
-
-```
-kubectl set image deployment/web nginx=nginx:1.25 -n strategy-lab && kubectl get pods -n strategy-lab -w
-```
-
-Notice that **all 4 old pods go to Terminating before any new pod starts**.
-Press `Ctrl+C` to stop watching, then check the ReplicaSets:
+To see downtime, we need something hitting the Service all the time.
+This pod curls `http://web` every half second and prints the time and HTTP code
+(`000` means the request failed):
 
 ```
-kubectl get rs -n strategy-lab
-```{{exec}}
+kubectl run probe --image=curlimages/curl --restart=Never -- sh -c 'while true; do code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 1 http://web); echo "$(date +%T) $code"; sleep 0.5; done'
+```
 
-The old ReplicaSet should show 0 pods, the new one 4.
+Wait for it to run, then look at its log. You should see `200` lines:
 
-Click **Check** when the rollout is complete.
+```
+kubectl get pod probe
+kubectl logs probe --tail=5
+```
+
+Leave the probe running and click **Check**.

@@ -1,10 +1,11 @@
-# Deployment Strategy: Recreate
+# Lab 1: Recreate Deployment Strategy + Rollback
 
-With the **Recreate** strategy, Kubernetes first terminates **all** old pods,
-and only then creates the new ones.
+**Time:** ~15 min
 
-- Pro: old and new versions never run at the same time
-- Con: there is a window with **zero running pods** (downtime)
+**Goal:** See how `Recreate` works (all old pods die before new ones start, so there is downtime), then roll back, including from a broken release.
 
-In this lab you will create a Recreate deployment, update it, watch the
-downtime happen, and roll back.
+You will:
+1. Deploy a 3-replica nginx app behind a Service
+2. Run a probe that hits the Service continuously
+3. Roll out a new version and watch the downtime
+4. Roll back, then break the app on purpose and recover

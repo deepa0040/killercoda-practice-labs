@@ -1,6 +1,6 @@
 {
-  "title": "Kubernetes Deployment Strategy: Recreate",
-  "description": "See how the Recreate strategy replaces pods, and why it causes downtime.",
+  "title": "Lab 1: Recreate Deployment Strategy and Rollback",
+  "description": "Demonstrate a Recreate Deployment in Kubernetes, perform a rollback, and recover from a failed release.",
   "difficulty": "beginner",
   "time": "15 minutes",
   "details": {
@@ -10,9 +10,12 @@
       "foreground": "intro/foreground.sh"
     },
     "steps": [
-      { "title": "Create a Recreate deployment", "text": "step1/text.md", "verify": "step1/verify.sh" },
-      { "title": "Update and watch the downtime", "text": "step2/text.md", "verify": "step2/verify.sh" },
-      { "title": "Roll back", "text": "step3/text.md", "verify": "step3/verify.sh" }
+      { "title": "Create the Deployment and Service", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Start a traffic probe", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Roll out v2 and see the downtime", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "Inspect history and roll back", "text": "step4/text.md", "verify": "step4/verify.sh" },
+      { "title": "Break it on purpose", "text": "step5/text.md", "verify": "step5/verify.sh" },
+      { "title": "Recover from the bad release", "text": "step6/text.md", "verify": "step6/verify.sh" }
     ],
     "finish": { "text": "finish/text.md" }
   },

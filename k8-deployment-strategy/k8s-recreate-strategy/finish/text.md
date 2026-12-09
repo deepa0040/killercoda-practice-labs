@@ -1,9 +1,19 @@
 # Done!
 
-Recreate summary:
-- All old pods are killed first, then new ones start
-- Downtime between versions is expected
-- Good for apps that can't run two versions at once (e.g. DB schema changes)
-- Set it with `spec.strategy.type: Recreate`
+## Takeaways
 
-Next up: RollingUpdate, Blue/Green and Canary.
+| Point | Recreate |
+|---|---|
+| Old and new versions run together? | No |
+| Downtime during deploy? | Yes |
+| Downtime during rollback? | Yes |
+| Bad release impact | Full outage until rollback |
+| Good for | Dev/test, apps that can't run two versions at once (schema changes, singleton workers) |
+
+
+## Cleanup
+
+```
+kubectl delete -f recreate-demo.yaml
+kubectl delete pod probe
+```
