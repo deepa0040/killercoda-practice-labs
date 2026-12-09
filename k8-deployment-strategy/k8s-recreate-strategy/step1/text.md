@@ -11,7 +11,7 @@ Hint: generate a YAML skeleton, then edit it.
 
 ````
 kubectl create deployment web --image=nginx:1.24 --replicas=4 -n strategy-lab --dry-run=client -o yaml > web.yaml
-```{{exec}}
+```
 
 Add this under `spec:` (same level as `replicas`), then apply the file:
 
