@@ -1,2 +1,2 @@
 #!/bin/bash
-[ "$(kubectl get deploy web -o jsonpath='{.spec.template.spec.containers[0].image} {.status.availableReplicas} {.metadata.annotations.kubernetes\.io/change-cause}')" = "nginx:1.26 3 v2: nginx 1.26" 
+[ "$(kubectl get deploy web -o jsonpath='{.spec.template.spec.containers[0].image} {.status.availableReplicas} {.metadata.annotations.kubernetes\.io/change-cause}')" = "nginx:1.26 3 v2: nginx 1.26" ]
