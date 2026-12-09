@@ -1,0 +1,20 @@
+{
+  "title": "Kubernetes Deployment Strategy: Recreate",
+  "description": "See how the Recreate strategy replaces pods, and why it causes downtime.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": {
+      "text": "intro/text.md",
+      "background": "intro/background.sh",
+      "foreground": "intro/foreground.sh"
+    },
+    "steps": [
+      { "title": "Create a Recreate deployment", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Update and watch the downtime", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Roll back", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "kubernetes-kubeadm-1node" }
+}
