@@ -2,6 +2,10 @@
 
 A namespace called `strategy-lab` already exists.
 
+```
+kubectl get ns
+```
+
 **Task:** create a deployment named `web` in `strategy-lab` with:
 - image `nginx:1.24`
 - `4` replicas
@@ -9,7 +13,7 @@ A namespace called `strategy-lab` already exists.
 
 Hint: generate a YAML skeleton, then edit it.
 
-````
+```
 kubectl create deployment web --image=nginx:1.24 --replicas=4 -n strategy-lab --dry-run=client -o yaml > web.yaml
 ```
 
