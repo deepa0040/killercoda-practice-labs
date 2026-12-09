@@ -9,16 +9,16 @@ A namespace called `strategy-lab` already exists.
 
 Hint: generate a YAML skeleton, then edit it.
 
-```
+````
 kubectl create deployment web --image=nginx:1.24 --replicas=4 -n strategy-lab --dry-run=client -o yaml > web.yaml
-```
+```{{exec}}
 
 Add this under `spec:` (same level as `replicas`), then apply the file:
 
 ```
-strategy:
-  type: Recreate
-```
+  strategy:
+    type: Recreate
+````
 
 
 Wait until all 4 pods are `Running`, then click **Check**.

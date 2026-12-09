@@ -8,9 +8,10 @@ kubectl set image deployment/web nginx=nginx:1.25 -n strategy-lab && kubectl get
 
 Notice that **all 4 old pods go to Terminating before any new pod starts**.
 Press `Ctrl+C` to stop watching, then check the ReplicaSets:
+
 ```
 kubectl get rs -n strategy-lab
-```
+```{{exec}}
 
 The old ReplicaSet should show 0 pods, the new one 4.
 
